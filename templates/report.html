@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Student Report</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background: #0f172a;
+            color: white;
+        }
+
+        .container {
+            background: #111827;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(255,0,0,0.2);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border-bottom: 2px solid red;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        .header img {
+            width: 200px;
+            height: 100px;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            color: red;
+            margin: 0;
+        }
+
+        h3 {
+            color: #e5e7eb;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+            background: #1f2937;
+        }
+
+        th {
+            background: red;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            border: 1px solid #374151;
+            padding: 8px;
+            text-align: center;
+        }
+
+        td:nth-child(2), th:nth-child(2) {
+            width: 120px;
+            font-size: 13px;
+            word-break: break-word;
+        }
+
+        tr:nth-child(even) {
+            background: #111827;
+        }
+
+        .feedback-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #020617;
+            border-left: 5px solid red;
+        }
+
+        .feedback-title {
+            color: red;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            background: red;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: darkred;
+        }
+
+        /* ✅ PDF SAFE MODE */
+        @media print {
+            .pdf-hide {
+                display: none !important;
+                visibility: hidden !important;
+                height: 0 !important;
+                overflow: hidden !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <img src="data:image/jpeg;base64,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">
+        <div>
+            <h2>Student Performance Report</h2>
+        </div>
+    </div>
+
+    <h3>Student ID: {{ student_id }}</h3>
+    <h3>Student Name: {{ student_name }}</h3>
+
+    <!-- TABLE -->
+    <table>
+        <tr>
+            <th>Module</th>
+            <th>Date</th>
+            <th>Test Attendance</th>
+            <th>Test Marks</th>
+            <th>Mock Attendance</th>
+            <th>Technical Marks</th>
+            <th>HR Marks</th>
+            <th>Project</th>
+            <th>Technical+HR</th>
+        </tr>
+
+        {% for row in data %}
+        <tr>
+            <td>{{ row[2] or '-' }}</td>
+
+            <td>
+                {% if row[3] %}
+                    {{ row[3].strftime('%d-%m-%Y') }}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+
+            <td>{{ row[4] or '-' }}</td>
+            <td>{{ row[5] or 0 }}</td>
+            <td>{{ row[6] or '-' }}</td>
+            <td>{{ row[9] or 0 }}</td>
+            <td>{{ row[8] or 0 }}</td>
+            <td>{{ row[10] or 0 }}</td>
+            <td>{{ row[7] or 0 }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- TECH FEEDBACK -->
+    <div class="feedback-box">
+        <div class="feedback-title">Technical Feedback</div>
+        {% for row in data %}
+            <p>• {{ (row[11] or 'No feedback available')|replace('â€¢','•') }}</p>
+        {% endfor %}
+    </div>
+
+    <!-- HR FEEDBACK -->
+    <div class="feedback-box">
+        <div class="feedback-title">HR Feedback</div>
+        {% for row in data %}
+            <p>• {{ (row[12] or 'No feedback available')|replace('â€¢','•') }}</p>
+        {% endfor %}
+    </div>
+
+    <!-- DOWNLOAD BUTTON (ONLY FOR WEB) -->
+    {% if not is_pdf %}
+<a href="/download_pdf/{{ student_id }}" class="btn">
+    Download PDF
+</a>
+{% endif %}
+{% if not is_pdf %}
+<a href="/send_all_reports" class="btn">
+    Send Email Report
+</a>{% endif %}
+</div>
+
+</body>
+</html>

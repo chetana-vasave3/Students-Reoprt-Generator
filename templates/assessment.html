@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Assessment</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    display: flex;
+    background: black;
+    color: white;
+    font-family: Poppins;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #0a0a0a;
+    padding: 20px;
+    border-right: 2px solid red;
+}
+
+.sidebar a {
+    display: block;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid red;
+    color: white;
+    text-decoration: none;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 30px;
+}
+
+/* Grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Card */
+.card {
+    background: #111;
+    padding: 20px;
+    border: 2px solid red;
+    border-radius: 10px;
+}
+
+/* Inputs */
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border: 1px solid red;
+    background: black;
+    color: white;
+}
+
+/* Full width */
+.full {
+    grid-column: span 2;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 10px;
+    background: darkblue;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <a href="/">🏠 Home</a>
+    <a href="/batch">Batch</a>
+    <a href="/student">Student</a>
+    <a href="/assessment">Assessment</a>
+</div>
+
+<div class="main">
+
+<h2>Assessment</h2>
+
+<form method="POST" class="form-grid">
+
+<div class="card">
+<label>Student ID</label>
+<input name="student_id" required>
+
+<label>Test Module</label>
+<input name="test_module">
+
+<label>Test Date</label>
+<input type="date" name="test_date">
+
+<label>Test Attendance</label>
+<select name="test_attendance">
+<option>Present</option>
+<option>Absent</option>
+</select>
+
+<label>Test Marks</label>
+<input type="number" name="test_marks">
+</div>
+
+<div class="card">
+<label>Mock Attendance</label>
+<select name="mock_attendance">
+<option>Present</option>
+<option>Absent</option>
+</select>
+
+<label>Technical Marks</label>
+<input type="number" id="tech" name="Technical_mock_marks" oninput="calc()">
+
+<label>HR Marks</label>
+<input type="number" id="hr" name="HR_mock_marks" oninput="calc()">
+
+<label>Total</label>
+<input id="total" name="total_marks" readonly>
+
+<label>Project Marks</label>
+<input type="number" name="Project_mock_marks">
+</div>
+
+<div class="card full">
+<label>Technical Feedback</label>
+<textarea name="technical_feedback"></textarea>
+
+<label>HR Feedback</label>
+<textarea name="hr_feedback"></textarea>
+</div>
+
+<div class="full">
+<button type="submit">Save</button>
+</div>
+
+</form>
+
+</div>
+
+<script>
+function calc(){
+    let t = parseInt(document.getElementById("tech").value) || 0;
+    let h = parseInt(document.getElementById("hr").value) || 0;
+    document.getElementById("total").value = t + h;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Batch</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #111;
+            padding: 30px;
+            border-radius: 12px;
+            width: 400px;
+            border: 2px solid red;
+            box-shadow: 0 0 20px rgba(255,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1e3a8a;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid red;
+            background: #000;
+            color: #fff;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #1e3a8a;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #1e3a8a;
+            color: #fff;
+            border: 1px solid red;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #fff;
+            color: #1e3a8a;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #1e3a8a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Add Batch</h2>
+
+        <form method="POST">
+
+            <!-- ONLY THIS CHANGED -->
+            <label>Batch Name</label>
+            <input type="text" name="batch_name" placeholder="Enter Batch Name (e.g., 0201)" required>
+
+            <!-- REST SAME -->
+            <label>Batch Timing</label>
+            <select name="batch_timing">
+                <option>10:00 AM to 12:00 PM</option>
+                <option>12:00 PM to 2:00 PM</option>
+                <option>2:30 PM to 4:30 PM</option>
+                <option>4:30 PM to 6:30 PM</option>
+            </select>
+
+            <label>Mentor Name</label>
+            <select name="mentor_name">
+                <option>Chetana Vasave</option>
+                <option>Pratik Sable</option>
+                <option>Ashwin Choudhary</option>
+                <option>Rutvij Mahamuni</option>
+            </select>
+
+            <label>Batch Start Date</label>
+            <input type="date" name="batch_start_date">
+
+            <button type="submit">Save Batch</button>
+        </form>
+
+        <a href="/">⬅ Back to Home</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Telecaller</title>
+</head>
+<body>
+
+<h2>Sales Telecaller Entry</h2>
+
+<form action="/save_sales" method="post">
+    Date: <input type="date" name="call_date"><br><br>
+    Candidate Name: <input type="text" name="candidate_name"><br><br>
+    Contact No: <input type="text" name="contact_no"><br><br>
+
+    Source:
+    <select name="source">
+        <option>ExtraEdge</option>
+        <option>Insta Leads</option>
+        <option>JD</option>
+        <option>Incoming</option>
+        <option>Website</option>
+        <option>Ref. Leads</option>
+        <option>Raw Data</option>
+        <option>Direct</option>
+    </select><br><br>
+
+    Tele Counsellor: <input type="text" name="tele_counsellor"><br><br>
+    Counsellor: <input type="text" name="counsellor"><br><br>
+
+    Course:
+    <select name="course">
+        <option>MERN</option>
+        <option>Python</option>
+        <option>DS</option>
+        <option>Visited</option>
+        <option>Admission</option>
+    </select><br><br>
+
+    Prospect Level:
+    <select name="prospect_level">
+        <option>Cold</option>
+        <option>Warm</option>
+        <option>Hot</option>
+    </select><br><br>
+
+    Remark:<br>
+    <textarea name="remark"></textarea><br><br>
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>

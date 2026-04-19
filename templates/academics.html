@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Academic Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            background: #000;
+            color: #fff;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #0a0a0a;
+            padding: 20px;
+            border-right: 2px solid red; /* RED BORDER */
+        }
+
+        .sidebar h2 {
+            color: #1e3a8a;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px;
+            margin: 10px 0;
+            text-decoration: none;
+            color: #fff;
+            border-radius: 6px;
+            border: 1px solid red; /* RED BORDER */
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #1e3a8a;
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .header {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #1e3a8a;
+        }
+
+        /* Cards */
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #111;
+            padding: 25px;
+            border-radius: 12px;
+            width: 250px;
+            border: 2px solid red; /* RED BORDER */
+            box-shadow: 0 0 15px rgba(30,58,138,0.3);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(255,0,0,0.6); /* RED GLOW */
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #1e3a8a;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            border: 1px solid red; /* RED BORDER */
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #fff;
+            color: #1e3a8a;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>AMS</h2>
+        <a href="/batch">📦 Batches</a>
+        <a href="/student">🎓 Students</a>
+        <a href="/assessment">📝 Assessments</a>
+    </div>
+
+    <div class="main">
+        <div class="header">Dashboard</div>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Add Batch</h3>
+                <a href="/batch" class="btn">Go</a>
+            </div>
+
+            <div class="card">
+                <h3>Add Student</h3>
+                <a href="/student" class="btn">Go</a>
+            </div>
+
+            <div class="card">
+                <h3>Add Test / Mock</h3>
+                <a href="/assessment" class="btn">Go</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
