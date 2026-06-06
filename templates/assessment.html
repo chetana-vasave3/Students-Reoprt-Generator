@@ -86,6 +86,7 @@ button {
     <a href="/batch">Batch</a>
     <a href="/student">Student</a>
     <a href="/assessment">Assessment</a>
+    <a href="/">⬅ Back to Home</a>
 </div>
 
 <div class="main">
@@ -101,14 +102,16 @@ button {
 <label>Test Module</label>
 <input name="test_module">
 
+<!-- <label>Test Date</label>
+<input type="date" name="test_date"> -->
 <label>Test Date</label>
-<input type="date" name="test_date">
+<input type="date" name="test_date" value="{{ today }}">
 
-<label>Test Attendance</label>
+<!-- <label>Test Attendance</label>
 <select name="test_attendance">
 <option>Present</option>
 <option>Absent</option>
-</select>
+</select> -->
 
 <label>Test Marks</label>
 <input type="number" name="test_marks">
@@ -131,7 +134,7 @@ button {
 <input id="total" name="total_marks" readonly>
 
 <label>Project Marks</label>
-<input type="number" name="Project_mock_marks">
+<input type="text" name="Project_mock_marks">
 </div>
 
 <div class="card full">
@@ -141,8 +144,11 @@ button {
 <label>HR Feedback</label>
 <textarea name="hr_feedback"></textarea>
 </div>
+<label>Attendance %</label>
+<input type="number" name="attendance_percentage" placeholder="Enter attendance %" min="0" max="100">
 
 <div class="full">
+    
 <button type="submit">Save</button>
 </div>
 
@@ -157,6 +163,7 @@ function calc(){
     document.getElementById("total").value = t + h;
 }
 </script>
+ 
 
 </body>
 </html>

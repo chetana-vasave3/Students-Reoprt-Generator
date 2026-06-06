@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students List</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #111827;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #374151;
+            text-align: center;
+        }
+
+        th {
+            background: #1f2937;
+        }
+
+        tr:hover {
+            background: #1e293b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>📚 Students Information</h2>
+
+    <table>
+        <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Batch</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student[0] }}</td>
+            <td>{{ student[1] }}</td>
+            <td>{{ student[2] }}</td>
+            <td>{{ student[3] }}</td>
+            <td>{{ student[4] }}</td>
+            <td>{{ student[5] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+     <a href="/">⬅ Back to Home</a>
+
+</body>
+</html>

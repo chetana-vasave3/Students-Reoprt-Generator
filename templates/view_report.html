@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>View Report</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background: #0f172a;
+            color: white;
+        }
+
+        .container {
+            background: #111827;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(255,0,0,0.2);
+        }
+
+        .header {
+            text-align: left;
+            border-bottom: 2px solid red;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: red;
+            margin: 0;
+        }
+
+        h3 {
+            color: #e5e7eb;
+        }
+
+        select, button {
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        select {
+            background: #1f2937;
+            color: white;
+        }
+
+        button {
+            background: red;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkred;
+        }
+
+       /* TABLE */
+table {
+width: 100%;
+margin-top: 20px;
+border-collapse: collapse;
+background: #1f2937;
+ table-layout: auto; 
+}
+
+th {
+background: red;
+color: white;
+padding: 10px;
+text-align: left;
+font-size: 12px;
+}
+
+td {
+border: 1px solid #374151;
+padding: 10px;
+vertical-align: top;
+word-wrap: break-word;
+overflow-wrap: break-word;
+font-size: 12px;
+}
+
+/* Alternate Row Color */
+tr:nth-child(even) {
+background: #111827;
+}
+
+/* Column Widths */
+th:nth-child(1),
+td:nth-child(1) {
+width: 10%;
+}
+
+th:nth-child(2),
+td:nth-child(2) {
+width: 10%;
+text-align: left;
+}
+
+th:nth-child(3),
+td:nth-child(3) {
+width: 5%;
+text-align: left;
+}
+
+th:nth-child(4),
+td:nth-child(4) {
+width: 5%;
+text-align: left;
+}
+
+th:nth-child(5),
+td:nth-child(5) {
+width: 5%;
+text-align: left;
+}
+
+th:nth-child(6),
+td:nth-child(6) {
+width: 8%;
+text-align: left;
+}
+
+th:nth-child(7),
+td:nth-child(7) {
+width: 40%;
+}
+
+/* Feedback Cell */
+.feedback-cell {
+line-height: 1;
+
+}
+
+.feedback-cell strong {
+color: #ff6b6b;
+}
+
+.feedback-cell hr {
+border: none;
+border-top: 1px solid rgb(220, 216, 216);
+margin: 8px -10px;
+}
+
+
+        .btn {
+            padding: 10px 15px;
+            background: red;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background: darkred;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h2>📊 Student Report Viewer</h2>
+    </div>
+
+    <!-- FORM -->
+    <form method="POST">
+        <select name="student_id" required>
+            <option value="">-- Select Student --</option>
+
+            {% for s in students %}
+                <option value="{{ s[0] }}">{{ s[1] }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">View Report</button>
+    </form>
+
+    {% if data %}
+
+    <h3>👤 {{ student_name }} ({{ student_id }})</h3>
+
+     <!-- TABLE -->
+   <table>
+    <tr>
+        <th>Module</th>
+        <th>Date</th>
+        <!-- <th>Weekly Attendance %</th> -->
+        <th>Test Marks</th>
+        <th>Tech+HR</th>
+        <!-- <th>HR Marks</th> -->
+        <th>Interview Attenance</th>
+        <th>Project Marks</th>
+        <!-- <th>Overall Marks</th> -->
+        <th>Feedback</th>
+        <!-- <th>HR Feedback</th> -->
+    </tr>
+
+    {% for row in data %}
+    <tr>
+
+        <td>{{ row[2] or '-' }}</td>
+
+        <td>
+            {% if row[3] %}
+                {{ row[3].strftime('%d-%m-%Y') }}
+            {% else %}
+                -
+            {% endif %}
+        </td>
+
+        <!-- <td>{{ row[13] or 0 }}%</td> -->
+         <td>{{ row[4] or 0 }}</td>
+<!-- 
+        <td>{{ row[9] or 0 }}</td>
+
+        <td>{{ row[8] or 0 }}</td> -->
+        <td>
+            {{
+
+               (row[8] or 0)
+                + (row[7] or 0)
+            }}
+        </td> 
+
+        <td>{{ row[5] or "-" }}</td>
+
+        <td>{{ row[9] or "N/A" }}</td>
+
+      <td class="feedback-cell">
+    <strong>Technical:</strong><br>
+    {{ row[10] or '-' }}
+
+    <hr>
+
+    <strong>HR:</strong><br>
+    {{ row[11] or '-' }}
+</td>
+
+    </tr>
+    {% endfor %}
+</table>
+
+    <!-- ✅ NEW BUTTON ADDED -->
+    <br>
+
+    <form method="POST" action="/send_single_report" style="display:inline;">
+        <input type="hidden" name="student_id" value="{{ student_id }}">
+        <button type="submit">📧 Send Email</button>
+    </form>
+
+    {% endif %}
+
+    <br><br>
+    <a href="/" class="btn">⬅ Back to Home</a>
+
+</div>
+
+</body>
+</html>
